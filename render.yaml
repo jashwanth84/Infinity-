@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: nvidia-api-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false   # set this secret manually in the Render dashboard
+      - key: POLL_INTERVAL_SECONDS
+        value: "3600"
